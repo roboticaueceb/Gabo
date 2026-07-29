@@ -1,0 +1,179 @@
+:root {
+  --bg-color: #050505;
+  --card-bg: rgba(18, 18, 18, 0.88);
+  --primary-blue: #0055ff;
+  --blue-glow: rgba(0, 85, 255, 0.35);
+  --text-main: #e0e0e0;
+  --text-bright: #ffffff;
+  --border-color: #262626;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+#bg-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.card-container {
+  position: relative;
+  z-index: 1;
+  background-color: var(--card-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  max-width: 500px;
+  width: 100%;
+  padding: 28px 24px 24px 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), 0 0 20px var(--blue-glow);
+  overflow: hidden;
+  transition: transform 0.1s ease-out, box-shadow 0.3s ease;
+  transform-style: preserve-3d;
+}
+
+.card-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--primary-blue);
+  box-shadow: 0 0 10px var(--primary-blue);
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+/* --- AJUSTE DEFINITIVO Y SEGURO DEL LOGO --- */
+.logo-wrapper {
+  margin-bottom: 2px; /* Espacio mínimo con el badge */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  /* 1. Definimos un contenedor rectangular para 'enmarcar' el arte del logo */
+  width: 100%;
+  height: 160px; /* Altura fija para el área del logo */
+  
+  /* 2. Recortamos todo el espacio negro gigante vacío de la imagen original */
+  overflow: hidden; 
+}
+
+.club-logo {
+  /* 3. Forzamos a la imagen a que 'rellene' el contenedor (como un cover de FB) */
+  width: 280px; /* Hacemos que la imagen sea más ancha que el contenedor para hacer zoom */
+  height: auto;
+  
+  /* 4. 'Object-fit: cover' es la clave: hace zoom y centra el arte, */
+  /* descartando automáticamente todo el espacio negro vacío de arriba y abajo. */
+  object-fit: cover; 
+  
+  /* Mantenemos el filtro drop-shadow sutil */
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+}
+
+.badge {
+  display: inline-block;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--text-bright);
+  background-color: var(--primary-blue);
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  box-shadow: 0 0 10px var(--blue-glow);
+}
+
+.student-name {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--text-bright);
+  font-size: 1.35rem;
+  margin-bottom: 6px;
+  min-height: 1.8em;
+}
+
+.student-name::after {
+  content: '|';
+  color: var(--primary-blue);
+  animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.meta-info {
+  font-size: 0.85rem;
+  color: #999999;
+}
+
+.highlight {
+  color: var(--text-bright);
+  font-weight: bold;
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--primary-blue), transparent);
+  margin: 16px 0;
+}
+
+.card-body p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 14px;
+  color: var(--text-main);
+}
+
+.card-body p strong {
+  color: var(--text-bright);
+}
+
+.card-footer {
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+  text-align: right;
+}
+
+.instructor-name {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text-bright);
+  font-weight: bold;
+}
+
+.instructor-title {
+  font-size: 0.78rem;
+  color: #888888;
+  letter-spacing: 0.8px;
+  margin-top: 2px;
+}
